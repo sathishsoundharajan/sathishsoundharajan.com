@@ -274,7 +274,7 @@ export const RESUME_DATA: ResumeData = ResumeSchema.parse({
       date: '2024',
     },
     {
-      title: '1st Prize, Samsung Hackathon (Observability & Distributed Tracing)',
+      title: '1st Prize, Hackathon (Observability & Tracing)',
       organization: 'Samsung Electronics',
       date: '2022',
     },
