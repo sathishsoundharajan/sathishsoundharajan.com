@@ -9,7 +9,8 @@ describe('ResumeSchema and RESUME_DATA', () => {
     expect(RESUME_DATA.contact.linkedin).toBe(
       'https://www.linkedin.com/in/sathishkumarsoundharajan/',
     );
-    expect(RESUME_DATA.experience.length).toBeGreaterThanOrEqual(6);
+    expect(RESUME_DATA.locationCityRegion).toBe('Mountain View, California');
+    expect(RESUME_DATA.experience.length).toBeGreaterThanOrEqual(7);
     expect(RESUME_DATA.publications.length).toBeGreaterThanOrEqual(1);
     expect(RESUME_DATA.certifications.length).toBeGreaterThanOrEqual(1);
     expect(RESUME_DATA.awards.length).toBeGreaterThanOrEqual(1);

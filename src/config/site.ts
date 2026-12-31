@@ -31,7 +31,7 @@ export const SITE_CONFIG: SiteConfig = {
   brandName: 'sathish kumar',
   title: 'Sathish Kumar Soundharajan',
   description:
-    'Platform Architecture Engineer with 12+ years building scalable microservices, distributed systems, and high-concurrency AWS cloud architectures.',
+    'Staff Software Engineer in Mountain View, CA with 12+ years building AI/ML commerce systems, distributed microservices, and high-scale AWS/GCP architectures.',
   email: 'hi@sathishsoundharajan.com',
   social: {
     github: 'https://github.com/sathishsoundharajan',

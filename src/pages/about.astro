@@ -9,7 +9,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="About"
-  description={`About ${SITE_CONFIG.author}: background, platform architecture experience, and contact links.`}
+  description={`About ${SITE_CONFIG.author}: Staff Software Engineer in Mountain View, CA working on AI/ML commerce systems, distributed architecture, and cloud engineering.`}
   pagefindBody={true}
 >
   <article class="space-y-12">
@@ -37,26 +37,25 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
       <div class="space-y-5 font-serif text-[1.08rem] leading-[1.72] text-[var(--text)]">
         <p class="m-0">
-          I'm <strong>{SITE_CONFIG.author}</strong>, an Engineer-III in Platform Architecture at
-          Samsung Electronics in {RESUME_DATA.locationCityRegion}, with 12+ years of experience
-          designing scalable backend services, microservices, and high-concurrency e-commerce
-          systems.
+          I'm <strong>{SITE_CONFIG.author}</strong>, a Staff Software Engineer at Samsung
+          Electronics in {RESUME_DATA.locationCityRegion}, with 12+ years of experience building
+          AI/ML commerce systems, distributed microservices, and high-scale cloud architectures.
         </p>
         <p class="m-0">
-          At Samsung, I oversee roughly 10 production microservices with reporting technical leads,
-          focusing on API latency, operating cost reduction, and reliable global launches. In June
-          2026, I co-authored an{' '}
-          <a href="/writing/aws-lambda-response-streaming" class="hl-link">
-            AWS Architecture Blog case study
-          </a>{' '}
-          on replacing legacy hourly pricing caches on Samsung.com with a stateless Bulk Arbitration
-          Engine powered by Amazon CloudFront and AWS Lambda Response Streaming.
+          Today I lead AI/ML innovation and eCommerce architecture initiatives—architecting an
+          XGBoost/GCP Reseller Fraud Detection Engine preventing $10M in annual losses, leading a
+          multi-lingual LLM/RAG shopping assistant from prototype to funded enterprise program, and
+          co-authoring an{' '}
+          <a href="/writing/aws-lambda-response-streaming" class="hl-link">AWS Architecture Blog case study</a>{' '}
+          on real-time pricing with CloudFront and AWS Lambda Response Streaming.
         </p>
         <p class="m-0">
-          Before Samsung, I spent six years at Photon Interactive building enterprise security
-          onboarding workflows for State Street, IoT automation pipelines for Milla Networks,
-          omnichannel API platforms for L'Oréal, and Node.js commerce services for American Eagle
-          Outfitters.
+          Previously at Samsung in Chennai, I led Field-Level Encryption across 30+ microservices
+          (1B+ user records with zero downtime), architected a distributed DAG Order Management
+          Engine cutting latency from 1.5s to 500ms, and scaled CockroachDB to 60,000 carts/minute.
+          Earlier at Photon, I built fintech risk-compliance platforms for State Street, API
+          gateways for L'Oréal, Node.js middleware for American Eagle, and an IoT orchestration
+          layer for Milla Networks (acquired by Comcast).
         </p>
       </div>
     </section>
@@ -80,30 +79,21 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       </div>
       <div class="space-y-4 font-serif text-[1.05rem] leading-[1.68] text-[var(--text)]">
         <p class="m-0">
-          Sathish Kumar Soundharajan is a platform architecture and distributed systems engineer
-          with over a decade of experience scaling Node.js microservices, GraphQL backends, and
-          serverless AWS architectures for global direct-to-consumer e-commerce platforms. He holds
-          a B.E. in Electronics and Communication Engineering from Anna University and is an OpenJS
-          Node.js Services Developer (JSNSD).
+          Sathish Kumar Soundharajan is a Staff Software Engineer at Samsung Electronics in
+          Mountain View, California. Over 12+ years across commerce, fintech, and IoT, he has
+          designed ML fraud-detection pipelines, LLM/RAG shopping assistants, distributed DAG order
+          engines handling 60,000 carts/minute, and zero-downtime encryption frameworks across 1B+
+          user records. He holds a B.E. in Electronics and Communication Engineering from Anna
+          University and is an OpenJS Node.js Services Developer (JSNSD).
         </p>
         <p class="m-0">
           Reach out via email at{' '}
-          <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.98rem]">
-            {SITE_CONFIG.email}
-          </a>
-          , or connect on{' '}
-          <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link">
-            LinkedIn
-          </a>
-          ,{' '}
-          <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link">
-            GitHub
-          </a>
-          , and{' '}
-          <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link">
-            X (@sathish_builds)
-          </a>
-          .
+          <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.98rem]">{SITE_CONFIG.email}</a>,
+          or connect on{' '}
+          <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link">LinkedIn</a>,{' '}
+          <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link">GitHub</a>,
+          and{' '}
+          <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link">X (@sathish_builds)</a>.
         </p>
       </div>
     </section>
