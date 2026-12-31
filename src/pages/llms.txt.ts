@@ -31,10 +31,13 @@ export async function GET(context: APIContext) {
     '',
     ...writingLines,
     '',
-    '## Feeds',
+    '## Feeds & Profiles',
     '',
     `- [RSS Feed](${origin}/rss.xml)`,
     `- [Sitemap](${origin}/sitemap-index.xml)`,
+    `- [GitHub](${SITE_CONFIG.social.github})`,
+    `- [X](${SITE_CONFIG.social.x})`,
+    `- [LinkedIn](${SITE_CONFIG.social.linkedin})`,
     '',
   ].join('\n');
 

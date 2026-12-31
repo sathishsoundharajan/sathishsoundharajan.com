@@ -18,6 +18,7 @@ export interface SiteConfig {
   social: {
     github: string;
     linkedin: string;
+    x: string;
   };
   nav: readonly NavItem[];
   giscus: GiscusConfig;
@@ -28,13 +29,12 @@ export const SITE_CONFIG: SiteConfig = {
   author: 'Sathish Kumar Soundharajan',
   title: 'Sathish Kumar Soundharajan',
   description:
-    'Software engineer writing about distributed systems, cloud architecture, and production engineering.',
+    'Platform Architecture Engineer with 12+ years building scalable microservices, distributed systems, and high-concurrency AWS cloud architectures.',
   email: 'hi@sathishsoundharajan.com',
   social: {
-    // TODO: Replace with your exact GitHub profile URL before live launch
     github: 'https://github.com/sathishsoundharajan',
-    // TODO: Replace with your exact LinkedIn profile URL before live launch
-    linkedin: 'https://www.linkedin.com/in/sathishsoundharajan',
+    linkedin: 'https://www.linkedin.com/in/sathishkumarsoundharajan/',
+    x: 'https://x.com/sathish_builds',
   },
   nav: [
     { label: 'Home', href: '/' },

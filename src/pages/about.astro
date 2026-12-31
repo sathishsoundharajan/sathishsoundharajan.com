@@ -6,26 +6,39 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="About"
-  description={`About ${SITE_CONFIG.author}: background, engineering focus areas, and contact links.`}
+  description={`About ${SITE_CONFIG.author}: background, platform architecture experience, and contact links.`}
   pagefindBody={true}
 >
   <article class="prose prose-site max-w-none">
     <h1>About</h1>
     <p>
-      I am <strong>{SITE_CONFIG.author}</strong>, a software engineer focused on distributed
-      systems, high-concurrency cloud architecture, and practical production engineering on AWS.
+      I am <strong>{SITE_CONFIG.author}</strong>, an <strong>Engineer-III in Platform Architecture</strong> at
+      Samsung Electronics with 12+ years of experience building scalable backend services, distributed
+      microservices, and high-concurrency e-commerce platforms.
     </p>
-    <p>{RESUME_DATA.summary}</p>
+    <p>
+      At Samsung, I oversee roughly 10 production microservices with a group of technical leads,
+      focusing on API performance, operating cost reduction, and reliable launches under peak global
+      traffic. In June 2026, I co-authored an{' '}
+      <a href="/writing/aws-lambda-response-streaming">AWS Architecture Blog case study</a> detailing
+      how we replaced legacy hourly pricing caches on Samsung.com with a stateless Bulk Arbitration
+      Engine powered by Amazon CloudFront and AWS Lambda Response Streaming.
+    </p>
+    <p>
+      Earlier in my career at Photon Interactive, I built enterprise security onboarding workflows
+      for State Street, IoT automation services for Milla Networks, omnichannel APIs and API
+      management platforms for L'Oréal, and Node.js commerce services for American Eagle Outfitters.
+    </p>
 
     <h2>Focus Areas</h2>
     <ul>
-      <li>Low-latency edge and serverless architectures (AWS Lambda Response Streaming, CloudFront).</li>
-      <li>Stateless real-time aggregation and pricing consistency under peak e-commerce traffic.</li>
-      <li>Operational simplicity, observable systems, and maintainable engineering practices.</li>
+      <li>High-concurrency microservice architecture, Node.js/GraphQL backends, and heap/latency tuning.</li>
+      <li>Serverless and edge patterns on AWS (Lambda Response Streaming, CloudFront, S3) and Kubernetes.</li>
+      <li>Distributed data systems (PostgreSQL, CockroachDB, Redis, KeyDB, Elasticsearch, RabbitMQ) and platform observability.</li>
     </ul>
 
     <h2>Contact</h2>
-    <p>The best ways to reach me for engineering roles, architecture discussions, or collaborations:</p>
+    <p>Reach out for engineering leadership/architecture roles, technical discussions, or collaborations:</p>
     <ul>
       <li>
         Email: <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
@@ -33,19 +46,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <li>
         GitHub:{' '}
         <a href={SITE_CONFIG.social.github} rel="noopener noreferrer">
-          {SITE_CONFIG.social.github}
+          github.com/sathishsoundharajan
+        </a>
+      </li>
+      <li>
+        X:{' '}
+        <a href={SITE_CONFIG.social.x} rel="noopener noreferrer">
+          @sathish_builds
         </a>
       </li>
       <li>
         LinkedIn:{' '}
         <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer">
-          {SITE_CONFIG.social.linkedin}
+          linkedin.com/in/sathishkumarsoundharajan
         </a>
       </li>
     </ul>
 
     <p>
-      For a structured career timeline, see my <a href="/resume">Resume</a>.
+      For my complete work history, skills, certifications, and awards, see my{' '}
+      <a href="/resume">Resume</a> ({RESUME_DATA.locationCityRegion}).
     </p>
   </article>
 </BaseLayout>

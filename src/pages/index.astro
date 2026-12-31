@@ -7,7 +7,8 @@ import { getFeaturedWriting, getPublishedWriting, getWritingHref } from '@/lib/c
 
 const allWriting = await getPublishedWriting();
 const featuredWriting = getFeaturedWriting(allWriting);
-const recentWriting = allWriting.slice(0, 5);
+const featuredIds = new Set(featuredWriting.map((entry) => entry.id));
+const recentWriting = allWriting.filter((entry) => !featuredIds.has(entry.id)).slice(0, 5);
 ---
 
 <BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description} pagefindBody={false}>
@@ -82,17 +83,23 @@ const recentWriting = allWriting.slice(0, 5);
     )
   }
 
-  <section class="border-t border-[var(--border)] pt-8">
-    <div class="mb-4 flex items-baseline justify-between">
-      <h2 class="m-0 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-        Recent Writing
-      </h2>
-      <a href="/writing" class="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">
-        Archive →
-      </a>
-    </div>
-    <ul class="m-0 list-none p-0">
-      {recentWriting.map((entry) => <WritingListItem entry={entry} />)}
-    </ul>
-  </section>
+  {
+    recentWriting.length > 0 && (
+      <section class="border-t border-[var(--border)] pt-8">
+        <div class="mb-4 flex items-baseline justify-between">
+          <h2 class="m-0 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+            Recent Writing
+          </h2>
+          <a href="/writing" class="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">
+            Archive →
+          </a>
+        </div>
+        <ul class="m-0 list-none p-0">
+          {recentWriting.map((entry) => (
+            <WritingListItem entry={entry} />
+          ))}
+        </ul>
+      </section>
+    )
+  }
 </BaseLayout>
