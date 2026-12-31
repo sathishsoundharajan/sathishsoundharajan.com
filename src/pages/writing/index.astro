@@ -1,0 +1,26 @@
+---
+import WritingListItem from '@/components/WritingListItem.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedWriting } from '@/lib/content';
+
+const entries = await getPublishedWriting();
+---
+
+<BaseLayout
+  title="Writing"
+  description="Technical notes, essays, and published architecture case studies by Sathish Kumar Soundharajan."
+  pagefindBody={false}
+>
+  <header class="pb-8">
+    <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+      Writing
+    </h1>
+    <p class="mt-2 mb-0 text-sm text-[var(--text-muted)]">
+      Technical essays, notes, and published architecture articles.
+    </p>
+  </header>
+
+  <ul class="m-0 list-none border-t border-[var(--border)] p-0 pt-2">
+    {entries.map((entry) => <WritingListItem entry={entry} />)}
+  </ul>
+</BaseLayout>

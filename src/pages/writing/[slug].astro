@@ -1,0 +1,94 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import Comments from '@/components/Comments.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedWriting } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedWriting();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'writing'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const canonicalUrl = entry.data.kind === 'external' ? entry.data.externalUrl : undefined;
+const formattedDate = entry.data.publishedAt.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  pagefindBody={true}
+>
+  <article>
+    <header class="border-b border-[var(--border)] pb-6">
+      <p class="mt-0 mb-2 font-mono text-xs text-[var(--text-muted)]">
+        <time datetime={entry.data.publishedAt.toISOString().slice(0, 10)}>{formattedDate}</time>
+        {entry.data.kind === 'external' && <span> · Published on {entry.data.publisher}</span>}
+      </p>
+      <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+        {entry.data.title}
+      </h1>
+      <p class="mt-3 mb-0 text-base text-[var(--text-muted)]">{entry.data.description}</p>
+
+      {
+        entry.data.tags.length > 0 && (
+          <ul class="mt-4 mb-0 flex list-none flex-wrap gap-2 p-0" aria-label="Topics">
+            {entry.data.tags.map((tag) => (
+              <li class="rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-xs text-[var(--text-muted)]">
+                #{tag}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    {
+      entry.data.kind === 'external' && (
+        <aside class="my-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
+          <p class="mt-0 mb-2 text-sm text-[var(--text)]">
+            This is a local summary of an article originally published on{' '}
+            <strong>{entry.data.publisher}</strong>.
+          </p>
+          <a
+            href={entry.data.externalUrl}
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 text-sm font-medium"
+          >
+            Read the full article on {entry.data.publisher} ↗
+          </a>
+        </aside>
+      )
+    }
+
+    <div class="prose prose-site mt-8 max-w-none">
+      <Content />
+    </div>
+
+    <nav
+      data-no-print
+      data-pagefind-ignore
+      aria-label="Back to writing"
+      class="mt-10 border-t border-[var(--border)] pt-6 text-sm"
+    >
+      <a href="/writing">← Back to all writing</a>
+    </nav>
+
+    <Comments enabled={entry.data.comments} />
+  </article>
+</BaseLayout>

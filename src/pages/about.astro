@@ -1,0 +1,51 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import { RESUME_DATA } from '@/data/resume';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE_CONFIG.author}: background, engineering focus areas, and contact links.`}
+  pagefindBody={true}
+>
+  <article class="prose prose-site max-w-none">
+    <h1>About</h1>
+    <p>
+      I am <strong>{SITE_CONFIG.author}</strong>, a software engineer focused on distributed
+      systems, high-concurrency cloud architecture, and practical production engineering on AWS.
+    </p>
+    <p>{RESUME_DATA.summary}</p>
+
+    <h2>Focus Areas</h2>
+    <ul>
+      <li>Low-latency edge and serverless architectures (AWS Lambda Response Streaming, CloudFront).</li>
+      <li>Stateless real-time aggregation and pricing consistency under peak e-commerce traffic.</li>
+      <li>Operational simplicity, observable systems, and maintainable engineering practices.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>The best ways to reach me for engineering roles, architecture discussions, or collaborations:</p>
+    <ul>
+      <li>
+        Email: <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
+      </li>
+      <li>
+        GitHub:{' '}
+        <a href={SITE_CONFIG.social.github} rel="noopener noreferrer">
+          {SITE_CONFIG.social.github}
+        </a>
+      </li>
+      <li>
+        LinkedIn:{' '}
+        <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer">
+          {SITE_CONFIG.social.linkedin}
+        </a>
+      </li>
+    </ul>
+
+    <p>
+      For a structured career timeline, see my <a href="/resume">Resume</a>.
+    </p>
+  </article>
+</BaseLayout>
