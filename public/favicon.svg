@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SKS">
+  <style>
+    .bg { fill: #18181b; }
+    .fg { fill: #faf9f7; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ededef; }
+      .fg { fill: #111315; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <text class="fg" x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.04em">SKS</text>
+</svg>
