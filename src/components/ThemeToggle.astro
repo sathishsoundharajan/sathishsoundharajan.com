@@ -1,0 +1,83 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  class="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text)]"
+>
+  <span class="hidden dark:inline" aria-hidden="true">☀</span>
+  <span class="inline dark:hidden" aria-hidden="true">☾</span>
+</button>
+
+<script>
+  const storageKey = 'theme';
+  const toggleBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(stored: string | null) {
+    const resolved =
+      stored === 'dark' || stored === 'light'
+        ? stored
+        : mediaQuery.matches
+          ? 'dark'
+          : 'light';
+    const root = document.documentElement;
+    root.classList.toggle('dark', resolved === 'dark');
+    root.dataset.theme = resolved;
+    root.style.colorScheme = resolved;
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', stored === 'dark' || stored === 'light' ? stored : 'light dark');
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', String(resolved === 'dark'));
+      toggleBtn.setAttribute(
+        'aria-label',
+        resolved === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+      );
+    }
+    window.dispatchEvent(new CustomEvent('theme-change', { detail: { theme: resolved } }));
+  }
+
+  function readStored(): string | null {
+    try {
+      return window.localStorage.getItem(storageKey);
+    } catch {
+      return null;
+    }
+  }
+
+  applyTheme(readStored());
+
+  toggleBtn?.addEventListener('click', () => {
+    const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const target = current === 'dark' ? 'light' : 'dark';
+    const systemScheme = mediaQuery.matches ? 'dark' : 'light';
+    let nextStored: string | null = target;
+    try {
+      if (target === systemScheme) {
+        window.localStorage.removeItem(storageKey);
+        nextStored = null;
+      } else {
+        window.localStorage.setItem(storageKey, target);
+      }
+    } catch {
+      nextStored = target;
+    }
+    applyTheme(nextStored);
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === storageKey) {
+      applyTheme(event.newValue);
+    }
+  });
+
+  mediaQuery.addEventListener('change', () => {
+    if (!readStored()) {
+      applyTheme(null);
+    }
+  });
+</script>

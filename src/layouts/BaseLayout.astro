@@ -1,0 +1,79 @@
+---
+import Footer from '@/components/Footer.astro';
+import Header from '@/components/Header.astro';
+import { SITE_CONFIG } from '@/config/site';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalUrl?: string;
+  ogType?: 'website' | 'article';
+  pagefindBody?: boolean;
+}
+
+const { title, description, canonicalUrl, ogType = 'website', pagefindBody = false } = Astro.props;
+
+const siteOrigin = (Astro.site ?? new URL('https://sathishsoundharajan.com')).origin;
+const rawPathname = Astro.url.pathname;
+const normalizedPathname = rawPathname === '/' ? '' : rawPathname.replace(/\/+$/, '');
+const resolvedCanonical = canonicalUrl ?? `${siteOrigin}${normalizedPathname}`;
+const fullTitle = title === SITE_CONFIG.title ? title : `${title} — ${SITE_CONFIG.author}`;
+const analyticsToken = SITE_CONFIG.cfAnalyticsToken.trim();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="/theme-init.js"></script>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={resolvedCanonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE_CONFIG.title}
+      href={`${siteOrigin}/rss.xml`}
+    />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={resolvedCanonical} />
+    <meta property="og:site_name" content={SITE_CONFIG.title} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {
+      analyticsToken && (
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+        />
+      )
+    }
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a
+      href="#main-content"
+      data-no-print
+      data-pagefind-ignore
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-[var(--surface)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--text)] focus:shadow"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main
+      id="main-content"
+      class="site-container flex-1 py-10 sm:py-14"
+      data-pagefind-body={pagefindBody ? '' : undefined}
+    >
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
