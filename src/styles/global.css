@@ -334,6 +334,18 @@ dialog::backdrop {
   overscroll-behavior: contain;
 }
 
+/* Giscus full-width comment frame */
+.giscus,
+.giscus-frame {
+  width: 100%;
+  min-height: 150px;
+}
+
+.giscus-frame {
+  border: none;
+  color-scheme: light dark;
+}
+
 @media print {
   :root,
   :root.dark {
