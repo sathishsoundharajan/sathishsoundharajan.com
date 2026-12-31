@@ -25,7 +25,7 @@ export async function GET(context: APIContext) {
     `- [Home](${origin}): Positioning bio, featured publication, and compact experience timeline`,
     `- [Start Here](${origin}/start-here): Curated pathways across cloud architecture, experience, credentials, and contact`,
     `- [Writing](${origin}/writing): Technical essays, notes, and external publications`,
-    `- [About](${origin}/about): Career background, timeline, bio, and contact links`,
+    `- [About](${origin}/about): Career narrative, engineering focus, and contact links`,
     `- [Resume](${origin}/resume): Structured experience, publications, skills, certifications, awards, and education`,
     '',
     '## Featured Publications & Writing',

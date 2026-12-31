@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '@/assets/sathishsoundharajan.jpg';
-import ExperienceTimeline from '@/components/ExperienceTimeline.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { RESUME_DATA } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -9,7 +8,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 <BaseLayout
   title="About"
-  description={`About ${SITE_CONFIG.author}: Staff Software Engineer in Mountain View, CA working on AI/ML commerce systems, distributed architecture, and cloud engineering.`}
+  description={`About ${SITE_CONFIG.author}: Staff Software Engineer at Samsung Electronics America in Mountain View, CA focused on distributed systems, Agentic AI, security, and high-scale eCommerce.`}
   pagefindBody={true}
 >
   <article class="space-y-12">
@@ -38,64 +37,73 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <div class="space-y-5 font-serif text-[1.08rem] leading-[1.72] text-[var(--text)]">
         <p class="m-0">
           I'm <strong>{SITE_CONFIG.author}</strong>, a Staff Software Engineer at Samsung
-          Electronics in {RESUME_DATA.locationCityRegion}, with 12+ years of experience building
-          AI/ML commerce systems, distributed microservices, and high-scale cloud architectures.
+          Electronics America in {RESUME_DATA.locationCityRegion}. Over the last 12+ years, I've
+          worked across high-scale eCommerce, fintech compliance, and IoT — taking systems from
+          early prototypes to global production traffic at 50M requests/day and 60,000 carts/minute.
         </p>
         <p class="m-0">
-          Today I lead AI/ML innovation and eCommerce architecture initiatives—architecting an
-          XGBoost/GCP Reseller Fraud Detection Engine preventing $10M in annual losses, leading a
-          multi-lingual LLM/RAG shopping assistant from prototype to funded enterprise program, and
-          co-authoring an{' '}
-          <a href="/writing/aws-lambda-response-streaming" class="hl-link">AWS Architecture Blog case study</a>{' '}
-          on real-time pricing with CloudFront and AWS Lambda Response Streaming.
+          Right now, most of my energy goes into three problems: building a unified{' '}
+          <strong>Agentic AI Gateway</strong> (UCP, ACP, MCP) so autonomous shopping and checkout
+          agents integrate cleanly with enterprise commerce; modernizing legacy checkout,
+          financing, and fraud stacks onto <strong>SAP Commerce Cloud (CCv2 / Java)</strong> with
+          Clean Core governance; and squeezing latency out of edge and serverless paths — like the
+          work I co-authored for the{' '}
+          <a href="/writing/aws-lambda-response-streaming" class="hl-link">AWS Architecture Blog</a>.
         </p>
         <p class="m-0">
-          Previously at Samsung in Chennai, I led Field-Level Encryption across 30+ microservices
-          (1B+ user records with zero downtime), architected a distributed DAG Order Management
-          Engine cutting latency from 1.5s to 500ms, and scaled CockroachDB to 60,000 carts/minute.
-          Earlier at Photon, I built fintech risk-compliance platforms for State Street, API
-          gateways for L'Oréal, Node.js middleware for American Eagle, and an IoT orchestration
-          layer for Milla Networks (acquired by Comcast).
+          Before moving to Mountain View in 2025, I spent a decade in Chennai — growing from
+          middleware and API gateway work for State Street, L'Oreal, American Eagle, and Milla
+          Networks (acquired by Comcast) at Photon into leading Field-Level Encryption, distributed
+          DAG order engines, CockroachDB scaling, and OpenTelemetry observability at Samsung. For
+          the full role-by-role breakdown and metrics, see my{' '}
+          <a href="/resume" class="hl-link">resume</a>.
         </p>
       </div>
     </section>
 
-    <section id="experience">
+    <section id="focus">
       <div class="section-head">
-        <h2>Experience</h2>
+        <h2>What I Focus On</h2>
         <a href="/resume" class="section-head-link">
           Full resume →
         </a>
       </div>
-      <ExperienceTimeline />
+      <ul class="m-0 list-disc space-y-2.5 pl-5 font-serif text-[1.04rem] leading-[1.68] text-[var(--text)]">
+        <li>
+          <strong class="font-sans font-semibold">Agentic AI in production:</strong> Designing
+          protocol-driven gateways (UCP, ACP, MCP), RAG assistants, and real-time ML fraud models
+          that hold up under enterprise traffic and security constraints.
+        </li>
+        <li>
+          <strong class="font-sans font-semibold">Clean Core modernization &amp; governance:</strong>{' '}
+          Reviewing cross-team technical designs, aligning subsidiary architecture with global
+          standards, and migrating critical payment and checkout flows without downtime.
+        </li>
+        <li>
+          <strong class="font-sans font-semibold">Scale, security &amp; developer velocity:</strong>{' '}
+          Zero-downtime encryption, edge caching and streaming latency wins, observability that
+          actually surfaces bottlenecks, and internal tooling that removes review friction.
+        </li>
+      </ul>
     </section>
 
-    <section id="bio">
+    <section id="contact">
       <div class="section-head">
-        <h2>Bio &amp; Contact</h2>
+        <h2>Contact</h2>
         <a href="/start-here" class="section-head-link">
           Start Here →
         </a>
       </div>
-      <div class="space-y-4 font-serif text-[1.05rem] leading-[1.68] text-[var(--text)]">
-        <p class="m-0">
-          Over 12+ years across commerce, fintech, and IoT, I've focused on building practical,
-          high-scale systems—from ML fraud-detection pipelines and LLM/RAG shopping assistants to
-          distributed DAG order engines handling 60,000 carts/minute and zero-downtime encryption
-          frameworks across 1B+ user records. I hold a B.E. in Electronics and Communication
-          Engineering from Anna University and am a certified OpenJS Node.js Services Developer
-          (JSNSD).
-        </p>
-        <p class="m-0">
-          The best way to reach me is by email at{' '}
-          <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.98rem]">{SITE_CONFIG.email}</a>,
-          or you can connect with me on{' '}
-          <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link">LinkedIn</a>,{' '}
-          <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link">GitHub</a>,
-          and{' '}
-          <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link">X (@sathish_builds)</a>.
-        </p>
-      </div>
+      <p class="m-0 font-serif text-[1.05rem] leading-[1.68] text-[var(--text)]">
+        Always happy to talk distributed systems, Agentic AI architecture, or Staff+ engineering.
+        The best way to reach me is{' '}
+        <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.98rem]">{SITE_CONFIG.email}</a>,
+        or connect on{' '}
+        <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link">LinkedIn</a>,{' '}
+        <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link">GitHub</a>,
+        and{' '}
+        <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link">X (@sathish_builds)</a>.
+      </p>
     </section>
   </article>
 </BaseLayout>

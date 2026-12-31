@@ -31,7 +31,7 @@ export const SITE_CONFIG: SiteConfig = {
   brandName: 'Sathish Kumar',
   title: 'Sathish Kumar Soundharajan',
   description:
-    'Staff Software Engineer in Mountain View, CA with 12+ years building AI/ML commerce systems, distributed microservices, and high-scale AWS/GCP architectures.',
+    'Staff Software Engineer in Mountain View, CA with 12+ years architecting distributed systems, Agentic AI gateways (UCP/ACP/MCP), enterprise security, and high-scale commerce platforms.',
   email: 'hi@sathishsoundharajan.com',
   social: {
     github: 'https://github.com/sathishsoundharajan',
