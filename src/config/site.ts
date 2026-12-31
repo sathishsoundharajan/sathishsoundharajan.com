@@ -43,11 +43,10 @@ export const SITE_CONFIG: SiteConfig = {
     { label: 'Resume', href: '/resume' },
   ],
   giscus: {
-    // Populate from https://giscus.app once GitHub Discussions is enabled on the public repo
-    repo: '',
-    repoId: '',
-    category: '',
-    categoryId: '',
+    repo: 'sathishsoundharajan/sathishsoundharajan.com',
+    repoId: 'R_kgDOWohgPg',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOWohgPs4DOz1w',
   },
   // Optional Cloudflare Web Analytics token (disable Dashboard auto-injection if set)
   cfAnalyticsToken: '',

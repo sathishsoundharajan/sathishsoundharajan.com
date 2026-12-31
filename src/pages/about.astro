@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '@/assets/sathishsoundharajan.jpg';
 import { SITE_CONFIG } from '@/config/site';
 import { RESUME_DATA } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -10,7 +12,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   pagefindBody={true}
 >
   <article class="prose prose-site max-w-none">
-    <h1>About</h1>
+    <div class="not-prose mb-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+      <Image
+        src={portrait}
+        alt={SITE_CONFIG.author}
+        widths={[192, 384]}
+        sizes="96px"
+        loading="eager"
+        class="h-24 w-24 shrink-0 rounded-full border border-[var(--border)] object-cover object-[50%_20%]"
+      />
+      <div>
+        <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+          About
+        </h1>
+        <p class="mt-1 mb-0 text-sm text-[var(--text-muted)]">
+          {RESUME_DATA.headline} · {RESUME_DATA.locationCityRegion}
+        </p>
+      </div>
+    </div>
     <p>
       I am <strong>{SITE_CONFIG.author}</strong>, an <strong>Engineer-III in Platform Architecture</strong> at
       Samsung Electronics with 12+ years of experience building scalable backend services, distributed
