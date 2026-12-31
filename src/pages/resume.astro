@@ -27,15 +27,15 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <a href={RESUME_DATA.contact.linkedin} rel="noopener noreferrer" class="hl-link">LinkedIn</a>
         </p>
       </div>
-      <button
-        type="button"
-        data-print-resume
+      <a
+        href="/sathish-soundharajan-resume.pdf"
+        download="Sathish-Kumar-Soundharajan-Resume.pdf"
         data-no-print
         data-pagefind-ignore
-        class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-sans text-xs font-semibold text-[var(--text)] hover:border-[var(--text)]"
+        class="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-sans text-xs font-semibold text-[var(--text)] no-underline hover:border-[var(--text)]"
       >
-        Print / Save PDF
-      </button>
+        Download PDF
+      </a>
     </header>
 
     <section>
@@ -197,10 +197,3 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     </section>
   </div>
 </BaseLayout>
-
-<script>
-  const printBtn = document.querySelector<HTMLButtonElement>('[data-print-resume]');
-  printBtn?.addEventListener('click', () => {
-    window.print();
-  });
-</script>

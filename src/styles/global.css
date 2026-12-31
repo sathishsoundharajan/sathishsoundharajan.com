@@ -353,16 +353,27 @@ dialog::backdrop {
     display: none !important;
   }
 
+  html {
+    font-size: 11px;
+  }
+
   body {
     background: #ffffff !important;
     color: #111111 !important;
-    font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 1.4;
+  }
+
+  main.site-container {
+    padding-block: 0 !important;
   }
 
   .site-container {
     max-width: 100%;
     padding-inline: 0;
+  }
+
+  .section-head {
+    margin-bottom: 0.65rem;
   }
 
   a {
@@ -383,6 +394,6 @@ dialog::backdrop {
   }
 
   @page {
-    margin: 0.6in;
+    margin: 0.45in;
   }
 }
