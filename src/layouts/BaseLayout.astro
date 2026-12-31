@@ -49,9 +49,10 @@ const analyticsToken = SITE_CONFIG.cfAnalyticsToken.trim();
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     {
-      analyticsToken && (
+      import.meta.env.PROD && analyticsToken && (
         <script
-          defer
+          is:inline
+          type="module"
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={JSON.stringify({ token: analyticsToken })}
         />

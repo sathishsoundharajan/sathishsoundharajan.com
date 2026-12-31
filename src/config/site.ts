@@ -50,6 +50,6 @@ export const SITE_CONFIG: SiteConfig = {
     category: 'Announcements',
     categoryId: 'DIC_kwDOWohgPs4DOz1w',
   },
-  // Optional Cloudflare Web Analytics token (disable Dashboard auto-injection if set)
-  cfAnalyticsToken: '',
+  // Cloudflare Web Analytics token (keep Dashboard auto-injection disabled to avoid duplicates)
+  cfAnalyticsToken: 'f0e6165666ee4b2fa1a4589690757fce',
 };
