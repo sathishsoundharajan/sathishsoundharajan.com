@@ -108,12 +108,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <div class="section-head">
         <h2>Skills</h2>
       </div>
-      <dl class="m-0 space-y-2.5 text-[0.98rem]">
+      <dl class="m-0 space-y-2.5 text-[0.98rem] leading-relaxed">
         {
           RESUME_DATA.skills.map((group) => (
-            <div class="print-keep flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-              <dt class="shrink-0 font-sans font-bold text-[var(--text)]">{group.category}:</dt>
-              <dd class="m-0 font-serif text-[var(--text-muted)]">{group.items.join(', ')}</dd>
+            <div class="print-keep">
+              <dt class="inline font-sans font-bold text-[var(--text)]">{group.category}:</dt>{' '}
+              <dd class="m-0 inline font-serif text-[var(--text-muted)]">
+                {group.items.join(', ')}
+              </dd>
             </div>
           ))
         }
