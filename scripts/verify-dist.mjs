@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { XMLValidator } from 'fast-xml-parser';
+import { XMLParser } from 'fast-xml-parser';
 import { parse as parseHtml } from 'node-html-parser';
 
 const SKIP_SCHEMES = /^(?:https?:|mailto:|tel:|data:|javascript:|\/\/)/i;
@@ -178,6 +178,7 @@ export function verifyXmlAndLlms(distDir) {
   const errors = [];
   const xmlFiles = ['rss.xml', 'sitemap-index.xml', 'sitemap-0.xml'];
 
+  const xmlParser = new XMLParser();
   for (const fileName of xmlFiles) {
     const fullPath = path.join(distDir, fileName);
     if (!fs.existsSync(fullPath)) {
@@ -185,9 +186,12 @@ export function verifyXmlAndLlms(distDir) {
       continue;
     }
     const content = fs.readFileSync(fullPath, 'utf8');
-    const validation = XMLValidator.validate(content);
-    if (validation !== true) {
-      errors.push(`Malformed XML in ${fileName}: ${validation.err?.msg ?? 'unknown XML error'}`);
+    try {
+      xmlParser.parse(content, true);
+    } catch (err) {
+      errors.push(
+        `Malformed XML in ${fileName}: ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   }
 
