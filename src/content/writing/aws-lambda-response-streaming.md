@@ -11,6 +11,7 @@ tags:
 externalUrl: https://aws.amazon.com/blogs/architecture/how-samsung-achieved-real-time-pricing-with-aws-lambda-response-streaming/
 publisher: AWS Architecture Blog
 featured: true
+comments: true
 ---
 
 Co-authored with Vijay Naik and Christopher Chan on the **AWS Architecture Blog**, this article details how Samsung modernized direct-to-consumer e-commerce pricing on `Samsung.com` during high-concurrency events such as Black Friday.
