@@ -45,6 +45,8 @@
 </dialog>
 
 <script>
+  import { createLatestToken, normalizeSearchUrl } from '@/lib/search-utils';
+
   interface PagefindResultData {
     url: string;
     excerpt: string;
@@ -71,12 +73,7 @@
   let pagefindPromise: Promise<PagefindModule | null> | null = null;
   let activeIndex = -1;
   let debounceTimer: number | undefined;
-
-  function normalizeResultUrl(rawUrl: string): string {
-    if (!rawUrl || rawUrl === '/') return '/';
-    const stripped = rawUrl.replace(/\/index\.html$/, '').replace(/\/+$/, '');
-    return stripped === '' ? '/' : stripped;
-  }
+  const searchTokens = createLatestToken();
 
   function renderSafeExcerpt(container: HTMLElement, rawExcerpt: string) {
     const parser = new DOMParser();
@@ -131,11 +128,15 @@
     activeIndex = -1;
 
     if (!trimmed) {
+      searchTokens.invalidate();
       statusEl.textContent = 'Type to search site content.';
       return;
     }
 
+    const token = searchTokens.next();
     const pf = await loadPagefind();
+    if (!searchTokens.isCurrent(token)) return;
+
     if (!pf) {
       statusEl.textContent =
         'Search index unavailable in dev mode. Run "npm run preview:full" to test Pagefind locally.';
@@ -144,8 +145,12 @@
 
     statusEl.textContent = 'Searching...';
     const search = await pf.search(trimmed);
-    const items = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+    if (!searchTokens.isCurrent(token)) return;
 
+    const items = await Promise.all(search.results.slice(0, 8).map((r) => r.data()));
+    if (!searchTokens.isCurrent(token)) return;
+
+    resultsEl.replaceChildren();
     if (items.length === 0) {
       statusEl.textContent = `No results found for "${trimmed}".`;
       return;
@@ -155,13 +160,13 @@
     for (const item of items) {
       const li = document.createElement('li');
       const link = document.createElement('a');
-      link.href = normalizeResultUrl(item.url);
+      link.href = normalizeSearchUrl(item.url);
       link.className =
         'block rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 no-underline hover:border-[var(--accent)]';
 
       const title = document.createElement('div');
       title.className = 'text-sm font-medium text-[var(--text)]';
-      title.textContent = item.meta?.title || normalizeResultUrl(item.url);
+      title.textContent = item.meta?.title || normalizeSearchUrl(item.url);
 
       const excerpt = document.createElement('p');
       excerpt.className = 'mt-1 mb-0 text-xs text-[var(--text-muted)]';
@@ -223,6 +228,7 @@
   });
 
   dialog?.addEventListener('close', () => {
+    searchTokens.invalidate();
     dialog.returnValue = '';
   });
 

@@ -1,11 +1,13 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import {
   verifyDist,
   verifyInternalLinks,
   verifyNoDraftLeaks,
+  verifyNoInlineScripts,
   verifyNoPii,
   verifyPagefind,
   verifyXmlAndLlms,
@@ -96,5 +98,31 @@ describe('verify-dist helpers', () => {
     fs.writeFileSync(path.join(dir, 'sitemap-0.xml'), '<urlset/>');
     fs.writeFileSync(path.join(dir, 'llms.txt'), '   ');
     expect(verifyXmlAndLlms(dir).length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('flags inline executable script tags while allowing external src and JSON-LD scripts', () => {
+    const dir = makeTmpDir();
+    fs.writeFileSync(
+      path.join(dir, 'index.html'),
+      '<html><head><script src="/theme-init.js"></script><script type="application/ld+json">{}</script><script type="module">console.log(1)</script></head></html>',
+    );
+    const errors = verifyNoInlineScripts(dir);
+    expect(errors.length).toBe(1);
+    expect(errors[0]).toContain('index.html');
+  });
+
+  it('flags leaked draft slugs inside gzip-compressed Pagefind .pf_fragment files', () => {
+    const dir = makeTmpDir();
+    const contentDir = makeTmpDir();
+    fs.writeFileSync(path.join(contentDir, 'secret-note.md'), '---\ndraft: true\n---\nWIP');
+    const fragDir = path.join(dir, 'pagefind', 'fragment');
+    fs.mkdirSync(fragDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(fragDir, 'en_abc123.pf_fragment'),
+      zlib.gzipSync(Buffer.from('pagefind_dcd{"url":"/writing/secret-note/","content":"WIP"}')),
+    );
+    const errors = verifyNoDraftLeaks(dir, contentDir);
+    expect(errors.length).toBe(1);
+    expect(errors[0]).toContain('en_abc123.pf_fragment');
   });
 });

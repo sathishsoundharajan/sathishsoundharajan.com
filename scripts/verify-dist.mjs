@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import zlib from 'node:zlib';
 import { XMLParser } from 'fast-xml-parser';
 import { parse as parseHtml } from 'node-html-parser';
 
@@ -239,8 +240,21 @@ export function verifyNoDraftLeaks(distDir, contentDir) {
       p.endsWith('.html') ||
       p.endsWith('.xml') ||
       p.endsWith('llms.txt') ||
-      (p.includes(`${path.sep}pagefind${path.sep}`) && p.endsWith('.json')),
+      (p.includes(`${path.sep}pagefind${path.sep}`) &&
+        (p.endsWith('.json') || p.endsWith('.pf_fragment'))),
   );
+
+  /** @param {string} filePath */
+  function readInspectableText(filePath) {
+    if (filePath.endsWith('.pf_fragment')) {
+      const buf = fs.readFileSync(filePath);
+      if (buf.length >= 2 && buf[0] === 0x1f && buf[1] === 0x8b) {
+        return zlib.gunzipSync(buf).toString('utf8');
+      }
+      return buf.toString('utf8');
+    }
+    return fs.readFileSync(filePath, 'utf8');
+  }
 
   for (const draftId of draftIds) {
     const routeDir = path.join(distDir, 'writing', draftId, 'index.html');
@@ -252,7 +266,7 @@ export function verifyNoDraftLeaks(distDir, contentDir) {
     const needle = `/writing/${draftId}`;
     for (const file of inspectableFiles) {
       if (file === routeDir || file === routeFile) continue;
-      const text = fs.readFileSync(file, 'utf8');
+      const text = readInspectableText(file);
       if (text.includes(needle)) {
         errors.push(`Draft reference "${needle}" leaked in ${path.relative(distDir, file)}`);
       }
@@ -302,6 +316,29 @@ export function verifyNoPii(distDir) {
 }
 
 /**
+ * @param {string} distDir
+ * @returns {string[]}
+ */
+export function verifyNoInlineScripts(distDir) {
+  /** @type {string[]} */
+  const errors = [];
+  const htmlFiles = walkFiles(distDir, (p) => p.endsWith('.html'));
+
+  for (const htmlFile of htmlFiles) {
+    const root = parseHtml(fs.readFileSync(htmlFile, 'utf8'));
+    const rel = path.relative(distDir, htmlFile);
+    for (const script of root.querySelectorAll('script')) {
+      if (script.getAttribute('src')) continue;
+      const type = (script.getAttribute('type') ?? '').trim().toLowerCase();
+      if (type === 'application/ld+json' || type === 'application/json') continue;
+      errors.push(`Inline executable <script> violates script-src 'self' CSP in ${rel}`);
+    }
+  }
+
+  return errors;
+}
+
+/**
  * @param {{ distDir?: string; contentDir?: string }} [options]
  * @returns {string[]}
  */
@@ -315,6 +352,7 @@ export function verifyDist(options = {}) {
     ...verifyXmlAndLlms(distDir),
     ...verifyNoDraftLeaks(distDir, contentDir),
     ...verifyNoPii(distDir),
+    ...verifyNoInlineScripts(distDir),
   ];
 }
 
