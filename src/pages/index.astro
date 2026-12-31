@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '@/assets/sathishsoundharajan.jpg';
+import ExperienceTimeline from '@/components/ExperienceTimeline.astro';
 import WritingListItem from '@/components/WritingListItem.astro';
 import { SITE_CONFIG } from '@/config/site';
-import { RESUME_DATA } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { getFeaturedWriting, getPublishedWriting, getWritingHref } from '@/lib/content';
+import { getFeaturedWriting, getPublishedWriting } from '@/lib/content';
 
 const allWriting = await getPublishedWriting();
 const featuredWriting = getFeaturedWriting(allWriting);
@@ -14,8 +14,8 @@ const recentWriting = allWriting.filter((entry) => !featuredIds.has(entry.id)).s
 ---
 
 <BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description} pagefindBody={false}>
-  <section class="pb-10">
-    <div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+  <section class="pb-12">
+    <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
       <Image
         src={portrait}
         alt={SITE_CONFIG.author}
@@ -25,88 +25,63 @@ const recentWriting = allWriting.filter((entry) => !featuredIds.has(entry.id)).s
         fetchpriority="high"
         class="h-22 w-22 shrink-0 rounded-full border border-[var(--border)] object-cover object-[50%_20%]"
       />
-      <div>
-        <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-          {SITE_CONFIG.author}
-        </h1>
-        <p class="mt-2 mb-0 text-base text-[var(--text-muted)]">
-          {RESUME_DATA.headline}
+      <div class="space-y-2.5">
+        <div class="font-serif text-[clamp(1.15rem,2.4vw,1.3rem)] leading-[1.45] text-[var(--text)]">
+          <h1 class="m-0 inline font-serif text-inherit font-normal">
+            Hi, I'm{' '}
+            <a href="/about" class="hl-strong font-sans font-bold no-underline">
+              {SITE_CONFIG.author}
+            </a>.
+          </h1>{' '}
+          <p class="m-0 inline">
+            I design and lead scalable backend microservices and low-latency AWS cloud architectures
+            at Samsung Electronics.
+          </p>
+        </div>
+        <p class="m-0 font-sans text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
+          New here? Visit{' '}
+          <a href="/start-here" class="hl-strong font-semibold text-[var(--text)] no-underline">
+            Start Here
+          </a>
+          , read my{' '}
+          <a href="/writing" class="hl-strong font-semibold text-[var(--text)] no-underline">
+            writing
+          </a>
+          , or scan my{' '}
+          <a href="/resume" class="hl-strong font-semibold text-[var(--text)] no-underline">
+            resume
+          </a>
+          .
         </p>
       </div>
-    </div>
-    <p class="mt-5 text-base text-[var(--text)]">
-      {RESUME_DATA.summary}
-    </p>
-    <div class="mt-6 flex flex-wrap items-center gap-4 text-sm">
-      <a
-        href="/resume"
-        class="rounded-md bg-[var(--text)] px-3.5 py-2 font-medium text-[var(--bg)] no-underline hover:opacity-90"
-      >
-        View Resume
-      </a>
-      <a href="/about" class="font-medium text-[var(--accent)]">About &amp; Contact</a>
-      <a href="/writing" class="font-medium text-[var(--accent)]">All Writing</a>
     </div>
   </section>
 
   {
     featuredWriting.length > 0 && (
-      <section class="border-t border-[var(--border)] py-8">
-        <h2 class="mt-0 mb-4 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-          Featured Publication
-        </h2>
-        <div class="space-y-4">
-          {featuredWriting.map((entry) => (
-            <article class="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5">
-              {entry.data.kind === 'external' && (
-                <p class="mt-0 mb-2 font-mono text-xs text-[var(--text-muted)]">
-                  {entry.data.publisher} ·{' '}
-                  {entry.data.publishedAt.toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'short',
-                    timeZone: 'UTC',
-                  })}
-                </p>
-              )}
-              <h3 class="mt-0 mb-2 text-lg font-semibold text-[var(--text)]">
-                <a
-                  href={getWritingHref(entry)}
-                  class="text-[var(--text)] no-underline hover:text-[var(--accent)] hover:underline"
-                >
-                  {entry.data.title}
-                </a>
-              </h3>
-              <p class="mt-0 mb-4 text-sm text-[var(--text-muted)]">{entry.data.description}</p>
-              <div class="flex flex-wrap items-center gap-4 text-sm">
-                <a href={getWritingHref(entry)} class="font-medium">
-                  Read summary &amp; takeaways
-                </a>
-                {entry.data.kind === 'external' && (
-                  <a
-                    href={entry.data.externalUrl}
-                    rel="noopener noreferrer"
-                    class="text-[var(--text-muted)] hover:text-[var(--text)]"
-                  >
-                    Read original on {entry.data.publisher} ↗
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
+      <section class="pb-12">
+        <div class="section-head">
+          <h2>Featured Writing</h2>
+          <a href="/writing" class="section-head-link">
+            All writing →
+          </a>
         </div>
+        <ul class="m-0 list-none p-0">
+          {featuredWriting.map((entry) => (
+            <WritingListItem entry={entry} />
+          ))}
+        </ul>
       </section>
     )
   }
 
   {
     recentWriting.length > 0 && (
-      <section class="border-t border-[var(--border)] pt-8">
-        <div class="mb-4 flex items-baseline justify-between">
-          <h2 class="m-0 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-            Recent Writing
-          </h2>
-          <a href="/writing" class="text-xs text-[var(--text-muted)] hover:text-[var(--text)]">
-            Archive →
+      <section class="pb-12">
+        <div class="section-head">
+          <h2>Latest</h2>
+          <a href="/writing" class="section-head-link">
+            All {allWriting.length} posts →
           </a>
         </div>
         <ul class="m-0 list-none p-0">
@@ -117,4 +92,14 @@ const recentWriting = allWriting.filter((entry) => !featuredIds.has(entry.id)).s
       </section>
     )
   }
+
+  <section>
+    <div class="section-head">
+      <h2>Experience</h2>
+      <a href="/resume" class="section-head-link">
+        Full resume →
+      </a>
+    </div>
+    <ExperienceTimeline />
+  </section>
 </BaseLayout>

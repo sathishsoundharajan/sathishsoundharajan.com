@@ -7,40 +7,34 @@ const year = new Date().getFullYear();
 <footer
   data-no-print
   data-pagefind-ignore
-  class="border-t border-[var(--border)] bg-[var(--bg)] py-8 text-xs text-[var(--text-muted)]"
+  class="mt-16 border-t-[1.5px] border-[var(--border)] bg-[var(--bg)] py-8 text-sm text-[var(--text-muted)]"
 >
-  <div class="site-container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <p class="m-0">&copy; {year} {SITE_CONFIG.author}</p>
-    <div class="flex flex-wrap items-center gap-4">
-      <a href="/rss.xml" class="text-[var(--text-muted)] hover:text-[var(--text)]">RSS</a>
-      <a href="/llms.txt" class="text-[var(--text-muted)] hover:text-[var(--text)]">llms.txt</a>
-      <a
-        href={SITE_CONFIG.social.github}
-        rel="noopener noreferrer"
-        class="text-[var(--text-muted)] hover:text-[var(--text)]"
+  <div class="site-container space-y-5">
+    <p class="m-0 font-serif text-[0.95rem] leading-relaxed text-[var(--text-muted)]">
+      Writing and architecture notes by <strong class="font-sans font-semibold text-[var(--text)]">{SITE_CONFIG.author}</strong> — backend systems, AWS cloud architecture, and high-concurrency production engineering.
+    </p>
+    <div class="flex flex-wrap items-center justify-between gap-4 text-xs">
+      <button
+        type="button"
+        data-open-search
+        class="inline-flex items-center gap-1.5 border-0 bg-transparent p-0 font-mono text-xs text-[var(--text-muted)] hover:text-[var(--text)]"
       >
-        GitHub
-      </a>
-      <a
-        href={SITE_CONFIG.social.x}
-        rel="noopener noreferrer"
-        class="text-[var(--text-muted)] hover:text-[var(--text)]"
-      >
-        X
-      </a>
-      <a
-        href={SITE_CONFIG.social.linkedin}
-        rel="noopener noreferrer"
-        class="text-[var(--text-muted)] hover:text-[var(--text)]"
-      >
-        LinkedIn
-      </a>
-      <a
-        href={`mailto:${SITE_CONFIG.email}`}
-        class="text-[var(--text-muted)] hover:text-[var(--text)]"
-      >
-        Email
-      </a>
+        <kbd class="rounded border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[11px]">
+          ⌘K
+        </kbd>
+        <span>to search</span>
+      </button>
+      <div class="flex flex-wrap items-center gap-4 font-sans text-[0.84rem]">
+        <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">GitHub</a>
+        <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">X</a>
+        <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">LinkedIn</a>
+        <a href="/rss.xml" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">RSS</a>
+        <a href="/llms.txt" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">llms.txt</a>
+        <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">Email</a>
+      </div>
     </div>
+    <p class="m-0 pt-2 font-mono text-xs text-[var(--text-muted)]">
+      &copy; {year} {SITE_CONFIG.author}
+    </p>
   </div>
 </footer>

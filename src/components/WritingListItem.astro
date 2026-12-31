@@ -16,29 +16,31 @@ const formattedDate = entry.data.publishedAt.toLocaleDateString('en-US', {
 });
 ---
 
-<li class="border-b border-[var(--border)] py-5 first:pt-0 last:border-b-0">
+<li class="border-b border-[var(--border)] py-4 first:pt-1 last:border-b-0">
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <a
       href={href}
-      class="text-base font-medium text-[var(--text)] no-underline hover:text-[var(--accent)] hover:underline"
+      class="hl-link font-sans text-[1.18rem] leading-snug font-bold tracking-[-0.015em] text-[var(--text)] no-underline"
     >
       {entry.data.title}
     </a>
     <time
       datetime={entry.data.publishedAt.toISOString().slice(0, 10)}
-      class="shrink-0 font-mono text-xs text-[var(--text-muted)]"
+      class="shrink-0 font-mono text-sm text-[var(--text-muted)]"
     >
       {formattedDate}
     </time>
   </div>
-  <p class="mt-1.5 mb-0 text-sm text-[var(--text-muted)]">{entry.data.description}</p>
+  <p class="mt-1.5 mb-0 font-serif text-[1rem] leading-relaxed text-[var(--text-muted)]">
+    {entry.data.description}
+  </p>
   {
     entry.data.kind === 'external' && (
-      <div class="mt-2 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-        <span class="rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-medium text-[var(--text)]">
+      <div class="mt-2 flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+        <span class="rounded border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-sans font-semibold text-[var(--text)]">
           {entry.data.publisher} ↗
         </span>
-        <span>Summary &amp; external link</span>
+        <span>canonical summary</span>
       </div>
     )
   }

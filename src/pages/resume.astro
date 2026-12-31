@@ -8,25 +8,23 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   description={`Resume of ${RESUME_DATA.name} — ${RESUME_DATA.headline}`}
   pagefindBody={true}
 >
-  <div class="space-y-8">
-    <header class="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-6">
+  <div class="space-y-10">
+    <header class="flex flex-wrap items-start justify-between gap-4 border-b-[1.5px] border-[var(--text)] pb-6">
       <div>
-        <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-          {RESUME_DATA.name}
-        </h1>
-        <p class="mt-1 mb-0 text-sm font-medium text-[var(--text-muted)]">
+        <h1 class="page-title">{RESUME_DATA.name}</h1>
+        <p class="mt-2 mb-0 font-sans text-base font-semibold text-[var(--text-muted)]">
           {RESUME_DATA.headline}
         </p>
-        <p class="mt-2 mb-0 flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
+        <p class="mt-2.5 mb-0 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-[var(--text-muted)]">
           <span>{RESUME_DATA.locationCityRegion}</span>
           <span>·</span>
-          <a href={`mailto:${RESUME_DATA.contact.email}`}>{RESUME_DATA.contact.email}</a>
+          <a href={`mailto:${RESUME_DATA.contact.email}`} class="hl-link">{RESUME_DATA.contact.email}</a>
           <span>·</span>
-          <a href={RESUME_DATA.contact.github} rel="noopener noreferrer">GitHub</a>
+          <a href={RESUME_DATA.contact.github} rel="noopener noreferrer" class="hl-link">GitHub</a>
           <span>·</span>
-          <a href={RESUME_DATA.contact.x} rel="noopener noreferrer">X</a>
+          <a href={RESUME_DATA.contact.x} rel="noopener noreferrer" class="hl-link">X</a>
           <span>·</span>
-          <a href={RESUME_DATA.contact.linkedin} rel="noopener noreferrer">LinkedIn</a>
+          <a href={RESUME_DATA.contact.linkedin} rel="noopener noreferrer" class="hl-link">LinkedIn</a>
         </p>
       </div>
       <button
@@ -34,36 +32,39 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         data-print-resume
         data-no-print
         data-pagefind-ignore
-        class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:border-[var(--text-muted)]"
+        class="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2 font-sans text-xs font-semibold text-[var(--text)] hover:border-[var(--text)]"
       >
         Print / Save PDF
       </button>
     </header>
 
     <section>
-      <h2 class="mt-0 mb-2 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-        Summary
-      </h2>
-      <p class="m-0 text-sm text-[var(--text)]">{RESUME_DATA.summary}</p>
+      <div class="section-head">
+        <h2>Summary</h2>
+      </div>
+      <p class="m-0 font-serif text-[1.03rem] leading-relaxed text-[var(--text)]">
+        {RESUME_DATA.summary}
+      </p>
     </section>
 
-    <section>
-      <h2 class="mt-0 mb-4 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-        Experience
-      </h2>
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+      </div>
       <div class="space-y-6">
         {
           RESUME_DATA.experience.map((item) => (
             <article class="print-keep">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="m-0 text-base font-semibold text-[var(--text)]">
-                  {item.role} — {item.company}
+                <h3 class="m-0 font-sans text-[1.08rem] font-bold text-[var(--text)]">
+                  {item.role} <span class="font-normal text-[var(--text-muted)]">@</span>{' '}
+                  {item.company}
                 </h3>
-                <span class="font-mono text-xs text-[var(--text-muted)]">
+                <span class="font-mono text-sm text-[var(--text-muted)]">
                   {item.period} · {item.location}
                 </span>
               </div>
-              <ul class="mt-2 mb-0 list-disc space-y-1.5 pl-5 text-sm text-[var(--text)]">
+              <ul class="mt-2 mb-0 list-disc space-y-1.5 pl-5 font-serif text-[0.98rem] leading-relaxed text-[var(--text)]">
                 {item.highlights.map((bullet) => (
                   <li>{bullet}</li>
                 ))}
@@ -76,24 +77,26 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     {
       RESUME_DATA.publications.length > 0 && (
-        <section>
-          <h2 class="mt-0 mb-4 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-            Publications
-          </h2>
+        <section id="publications">
+          <div class="section-head">
+            <h2>Publications</h2>
+          </div>
           <div class="space-y-4">
             {RESUME_DATA.publications.map((pub) => (
               <article class="print-keep">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="m-0 text-sm font-semibold text-[var(--text)]">
-                    <a href={pub.url} rel="noopener noreferrer">
+                  <h3 class="m-0 font-sans text-[1.03rem] font-bold text-[var(--text)]">
+                    <a href={pub.url} rel="noopener noreferrer" class="hl-link">
                       {pub.title}
                     </a>
                   </h3>
-                  <span class="font-mono text-xs text-[var(--text-muted)]">
+                  <span class="font-mono text-sm text-[var(--text-muted)]">
                     {pub.publisher} · {pub.date}
                   </span>
                 </div>
-                <p class="mt-1 mb-0 text-sm text-[var(--text-muted)]">{pub.summary}</p>
+                <p class="mt-1 mb-0 font-serif text-[0.98rem] leading-relaxed text-[var(--text-muted)]">
+                  {pub.summary}
+                </p>
               </article>
             ))}
           </div>
@@ -101,16 +104,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       )
     }
 
-    <section>
-      <h2 class="mt-0 mb-3 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-        Skills
-      </h2>
-      <dl class="m-0 space-y-2 text-sm">
+    <section id="skills">
+      <div class="section-head">
+        <h2>Skills</h2>
+      </div>
+      <dl class="m-0 space-y-2.5 text-[0.98rem]">
         {
           RESUME_DATA.skills.map((group) => (
             <div class="print-keep flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-              <dt class="shrink-0 font-medium text-[var(--text)]">{group.category}:</dt>
-              <dd class="m-0 text-[var(--text-muted)]">{group.items.join(', ')}</dd>
+              <dt class="shrink-0 font-sans font-bold text-[var(--text)]">{group.category}:</dt>
+              <dd class="m-0 font-serif text-[var(--text-muted)]">{group.items.join(', ')}</dd>
             </div>
           ))
         }
@@ -119,24 +122,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     {
       RESUME_DATA.certifications.length > 0 && (
-        <section>
-          <h2 class="mt-0 mb-3 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-            Certifications
-          </h2>
-          <div class="space-y-2 text-sm">
+        <section id="certifications">
+          <div class="section-head">
+            <h2>Certifications</h2>
+          </div>
+          <div class="space-y-2.5 text-[0.98rem]">
             {RESUME_DATA.certifications.map((cert) => (
               <div class="print-keep flex flex-wrap items-baseline justify-between gap-2">
                 <div>
-                  <span class="font-medium text-[var(--text)]">{cert.name}</span>
-                  <span class="text-[var(--text-muted)]"> — {cert.issuer}</span>
+                  <span class="font-sans font-bold text-[var(--text)]">{cert.name}</span>
+                  <span class="font-serif text-[var(--text-muted)]"> — {cert.issuer}</span>
                   {cert.credentialId && (
-                    <span class="font-mono text-xs text-[var(--text-muted)]">
+                    <span class="font-mono text-sm text-[var(--text-muted)]">
                       {' '}
                       ({cert.credentialId})
                     </span>
                   )}
                 </div>
-                <span class="font-mono text-xs text-[var(--text-muted)]">{cert.date}</span>
+                <span class="font-mono text-sm text-[var(--text-muted)]">{cert.date}</span>
               </div>
             ))}
           </div>
@@ -146,22 +149,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
     {
       RESUME_DATA.awards.length > 0 && (
-        <section>
-          <h2 class="mt-0 mb-3 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-            Awards
-          </h2>
-          <div class="space-y-3 text-sm">
+        <section id="awards">
+          <div class="section-head">
+            <h2>Awards</h2>
+          </div>
+          <div class="space-y-3 text-[0.98rem]">
             {RESUME_DATA.awards.map((award) => (
               <div class="print-keep">
                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
-                    <span class="font-medium text-[var(--text)]">{award.title}</span>
-                    <span class="text-[var(--text-muted)]"> — {award.organization}</span>
+                    <span class="font-sans font-bold text-[var(--text)]">{award.title}</span>
+                    <span class="font-serif text-[var(--text-muted)]"> — {award.organization}</span>
                   </div>
-                  <span class="font-mono text-xs text-[var(--text-muted)]">{award.date}</span>
+                  <span class="font-mono text-sm text-[var(--text-muted)]">{award.date}</span>
                 </div>
                 {award.details && (
-                  <p class="mt-1 mb-0 text-sm text-[var(--text-muted)]">{award.details}</p>
+                  <p class="mt-1 mb-0 font-serif text-[0.96rem] leading-relaxed text-[var(--text-muted)]">
+                    {award.details}
+                  </p>
                 )}
               </div>
             ))}
@@ -170,19 +175,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       )
     }
 
-    <section>
-      <h2 class="mt-0 mb-3 text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
-        Education
-      </h2>
+    <section id="education">
+      <div class="section-head">
+        <h2>Education</h2>
+      </div>
       <div class="space-y-3">
         {
           RESUME_DATA.education.map((edu) => (
-            <div class="print-keep flex flex-wrap items-baseline justify-between gap-2 text-sm">
+            <div class="print-keep flex flex-wrap items-baseline justify-between gap-2 text-[0.98rem]">
               <div>
-                <span class="font-medium text-[var(--text)]">{edu.institution}</span>
-                <span class="text-[var(--text-muted)]"> — {edu.degree}</span>
+                <span class="font-sans font-bold text-[var(--text)]">{edu.institution}</span>
+                <span class="font-serif text-[var(--text-muted)]"> — {edu.degree}</span>
               </div>
-              <span class="font-mono text-xs text-[var(--text-muted)]">{edu.period}</span>
+              <span class="font-mono text-sm text-[var(--text-muted)]">{edu.period}</span>
             </div>
           ))
         }

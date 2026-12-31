@@ -35,15 +35,17 @@ const formattedDate = entry.data.publishedAt.toLocaleDateString('en-US', {
   pagefindBody={true}
 >
   <article>
-    <header class="border-b border-[var(--border)] pb-6">
-      <p class="mt-0 mb-2 font-mono text-xs text-[var(--text-muted)]">
+    <header class="border-b-[1.5px] border-[var(--text)] pb-6">
+      <p class="mt-0 mb-3 font-mono text-sm text-[var(--text-muted)]">
         <time datetime={entry.data.publishedAt.toISOString().slice(0, 10)}>{formattedDate}</time>
         {entry.data.kind === 'external' && <span> · Published on {entry.data.publisher}</span>}
       </p>
-      <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
+      <h1 class="m-0 font-sans text-[clamp(1.85rem,5vw,2.65rem)] leading-[1.1] font-black tracking-[-0.03em] text-[var(--text)]">
         {entry.data.title}
       </h1>
-      <p class="mt-3 mb-0 text-base text-[var(--text-muted)]">{entry.data.description}</p>
+      <p class="mt-3 mb-0 font-serif text-[1.1rem] leading-relaxed text-[var(--text-muted)]">
+        {entry.data.description}
+      </p>
 
       {
         entry.data.tags.length > 0 && (
@@ -60,15 +62,15 @@ const formattedDate = entry.data.publishedAt.toLocaleDateString('en-US', {
 
     {
       entry.data.kind === 'external' && (
-        <aside class="my-6 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
-          <p class="mt-0 mb-2 text-sm text-[var(--text)]">
+        <aside class="my-6 rounded-lg border-[1.5px] border-[var(--border)] bg-[var(--surface)] p-4">
+          <p class="mt-0 mb-2 font-serif text-[0.98rem] text-[var(--text)]">
             This is a local summary of an article originally published on{' '}
-            <strong>{entry.data.publisher}</strong>.
+            <strong class="font-sans font-bold">{entry.data.publisher}</strong>.
           </p>
           <a
             href={entry.data.externalUrl}
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-sm font-medium"
+            class="hl-strong inline-flex items-center gap-1 font-sans text-sm font-bold no-underline"
           >
             Read the full article on {entry.data.publisher} ↗
           </a>
@@ -84,9 +86,9 @@ const formattedDate = entry.data.publishedAt.toLocaleDateString('en-US', {
       data-no-print
       data-pagefind-ignore
       aria-label="Back to writing"
-      class="mt-10 border-t border-[var(--border)] pt-6 text-sm"
+      class="mt-10 border-t border-[var(--border)] pt-6 font-sans text-sm"
     >
-      <a href="/writing">← Back to all writing</a>
+      <a href="/writing" class="hl-link">← Back to all writing</a>
     </nav>
 
     <Comments enabled={entry.data.comments} />

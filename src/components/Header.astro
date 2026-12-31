@@ -8,17 +8,17 @@ const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replac
 <header
   data-no-print
   data-pagefind-ignore
-  class="border-b border-[var(--border)] bg-[var(--bg)]"
+  class="border-b-[1.5px] border-[var(--border)] bg-[var(--bg)]"
 >
   <div class="site-container flex flex-wrap items-center justify-between gap-4 py-4">
     <a
       href="/"
-      class="text-sm font-semibold tracking-tight text-[var(--text)] no-underline hover:text-[var(--accent)]"
+      class="hl-link text-[1.25rem] font-black tracking-[-0.03em] text-[var(--text)] no-underline"
     >
-      {SITE_CONFIG.author}
+      {SITE_CONFIG.brandName}
     </a>
-    <div class="flex items-center gap-4">
-      <nav aria-label="Primary" class="flex items-center gap-4 text-sm">
+    <div class="flex flex-wrap items-center gap-4">
+      <nav aria-label="Primary" class="flex flex-wrap items-center gap-3.5 text-[0.94rem]">
         {
           SITE_CONFIG.nav.map((item) => {
             const isActive =
@@ -30,10 +30,8 @@ const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replac
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 class:list={[
-                  'no-underline transition-colors hover:text-[var(--text)]',
-                  isActive
-                    ? 'font-medium text-[var(--text)] underline decoration-[var(--accent)] underline-offset-4'
-                    : 'text-[var(--text-muted)]',
+                  'hl-link no-underline',
+                  isActive ? 'font-bold text-[var(--text)]' : 'font-medium text-[var(--text-muted)] hover:text-[var(--text)]',
                 ]}
               >
                 {item.label}
@@ -48,11 +46,11 @@ const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replac
           data-open-search
           aria-label="Search site"
           aria-keyshortcuts="Meta+K Control+K"
-          class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--text-muted)] hover:text-[var(--text)]"
+          class="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--text)] hover:text-[var(--text)]"
         >
           <span>Search</span>
           <kbd
-            class="hidden rounded border border-[var(--border)] px-1 font-mono text-[10px] sm:inline"
+            class="hidden rounded border border-[var(--border)] px-1 font-mono text-[11px] sm:inline"
             aria-hidden="true"
           >
             ⌘K

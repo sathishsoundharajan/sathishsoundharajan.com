@@ -16,7 +16,9 @@ export const ExperienceItemSchema = z
     company: z.string().min(1),
     role: z.string().min(1),
     period: z.string().min(1),
+    shortYears: z.string().min(1),
     location: z.string().min(1),
+    focus: z.string().min(1),
     highlights: z.array(z.string().min(1)).min(1),
   })
   .strict();
@@ -98,10 +100,13 @@ export const RESUME_DATA: ResumeData = ResumeSchema.parse({
   },
   experience: [
     {
-      company: 'Samsung Electronics Pvt Ltd.',
+      company: 'Samsung Electronics',
       role: 'Engineer-III, Platform Architecture',
       period: 'Apr. 2024 – Present',
+      shortYears: '2024 – now',
       location: 'Chennai, India',
+      focus:
+        '10+ microservices, AWS Lambda Response Streaming & CloudFront real-time pricing, operating cost & API latency',
       highlights: [
         'Co-architected a stateless Bulk Arbitration Engine using Amazon CloudFront and AWS Lambda Response Streaming to eliminate 1-hour pricing cache lag and checkout cart shock during peak events on Samsung.com (featured on the AWS Architecture Blog, June 2026).',
         'Oversee approximately 10 production microservices with reporting technical leads, guiding architecture, development, and production launches.',
@@ -109,10 +114,13 @@ export const RESUME_DATA: ResumeData = ResumeSchema.parse({
       ],
     },
     {
-      company: 'Samsung Electronics Pvt Ltd.',
+      company: 'Samsung Electronics',
       role: 'Lead Software Engineer',
       period: 'Apr. 2021 – Mar. 2024',
+      shortYears: '2021 – 2024',
       location: 'Chennai, India',
+      focus:
+        'GraphQL backend, 30% API latency improvement, distributed cron clustering, Node.js/Lambda & subscription billing',
       highlights: [
         'Designed and integrated a GraphQL backend layer across existing services and improved API response time by 30% to handle PreOrder traffic surges.',
         'Diagnosed and resolved memory leaks across microservices and built a shared heap-optimization helper.',
@@ -121,10 +129,13 @@ export const RESUME_DATA: ResumeData = ResumeSchema.parse({
       ],
     },
     {
-      company: 'Samsung Electronics Pvt Ltd.',
+      company: 'Samsung Electronics',
       role: 'Senior Software Engineer',
       period: 'Jun. 2020 – Mar. 2021',
+      shortYears: '2020 – 2021',
       location: 'Chennai, India',
+      focus:
+        'omnichannel buy-online pick-up-in-store, B2B Trade-in platform (+40% revenue), Kubernetes & Docker tooling',
       highlights: [
         'Built an omnichannel buy-online, pick-up-in-store purchase flow.',
         'Built a B2B Trade-in platform handling device triage notifications and policy charge adjustments, contributing to a 40% increase in revenue.',
@@ -132,29 +143,35 @@ export const RESUME_DATA: ResumeData = ResumeSchema.parse({
       ],
     },
     {
-      company: 'Photon Interactive Pvt Ltd.',
+      company: 'Photon Interactive',
       role: 'Lead Software Engineer',
       period: 'Jan. 2018 – May 2020',
+      shortYears: '2018 – 2020',
       location: 'Chennai, India',
+      focus: 'State Street Enterprise Security Framework (ESF) & cloud risk workflow onboarding',
       highlights: [
         'State Street Inc.: Built an Enterprise Security Framework (ESF) onboarding application on top of the Enterprise Workflow Platform to manage application code generation, approval workflows, and Information Security Risk Mitigation Profile (ISRMP) assessments prior to cloud deployment.',
       ],
     },
     {
-      company: 'Photon Interactive Pvt Ltd.',
+      company: 'Photon Interactive',
       role: 'Senior Software Engineer',
       period: 'Jan. 2016 – Mar. 2018',
+      shortYears: '2016 – 2018',
       location: 'Chennai, India',
+      focus: "Milla Networks IoT workflow engine & L'Oréal API management platform",
       highlights: [
         'Milla Networks: Built IoT workflow services connecting physical smart devices (Philips Hue, Nest, SmartThings) with digital services (social networks, geolocation) in a unified workflow engine.',
         "L'Oréal API Management Platform: Designed and built an API management platform handling request routing and aggregation.",
       ],
     },
     {
-      company: 'Photon Interactive Pvt Ltd.',
+      company: 'Photon Interactive',
       role: 'Software Engineer',
       period: 'Jan. 2014 – Mar. 2016',
+      shortYears: '2014 – 2016',
       location: 'Chennai, India',
+      focus: "L'Oréal omnichannel Digital Framework & American Eagle Node.js commerce",
       highlights: [
         "L'Oréal Digital Framework Platform: Built reusable Sitecore components and omnichannel APIs powering mobile and web applications across global brands and regions.",
         'American Eagle Outfitters: Built Node.js proxy and commerce services supporting migration of the e-commerce platform to Node.js.',

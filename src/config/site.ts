@@ -12,6 +12,7 @@ export interface GiscusConfig {
 
 export interface SiteConfig {
   author: string;
+  brandName: string;
   title: string;
   description: string;
   email: string;
@@ -27,6 +28,7 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   author: 'Sathish Kumar Soundharajan',
+  brandName: 'sathish kumar',
   title: 'Sathish Kumar Soundharajan',
   description:
     'Platform Architecture Engineer with 12+ years building scalable microservices, distributed systems, and high-concurrency AWS cloud architectures.',
@@ -37,7 +39,7 @@ export const SITE_CONFIG: SiteConfig = {
     x: 'https://x.com/sathish_builds',
   },
   nav: [
-    { label: 'Home', href: '/' },
+    { label: 'Start Here', href: '/start-here' },
     { label: 'Writing', href: '/writing' },
     { label: 'About', href: '/about' },
     { label: 'Resume', href: '/resume' },

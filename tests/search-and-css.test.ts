@@ -31,7 +31,7 @@ describe('global.css cascade and print regression guards', () => {
   const css = fs.readFileSync(path.resolve(process.cwd(), 'src/styles/global.css'), 'utf8');
 
   it('places base anchor color styling inside @layer base so Tailwind utilities win', () => {
-    expect(css).toMatch(/@layer base\s*\{[\s\S]*?a\s*\{[\s\S]*?color:\s*var\(--accent\)/);
+    expect(css).toMatch(/@layer base\s*\{[\s\S]*?a\s*\{[\s\S]*?color:\s*var\(--text\)/);
   });
 
   it('scopes print break-inside: avoid to .print-keep instead of bare article/section', () => {

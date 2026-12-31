@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '@/assets/sathishsoundharajan.jpg';
+import ExperienceTimeline from '@/components/ExperienceTimeline.astro';
 import { SITE_CONFIG } from '@/config/site';
 import { RESUME_DATA } from '@/data/resume';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -11,80 +12,100 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   description={`About ${SITE_CONFIG.author}: background, platform architecture experience, and contact links.`}
   pagefindBody={true}
 >
-  <article class="prose prose-site max-w-none">
-    <div class="not-prose mb-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
-      <Image
-        src={portrait}
-        alt={SITE_CONFIG.author}
-        widths={[192, 384]}
-        sizes="96px"
-        loading="eager"
-        class="h-24 w-24 shrink-0 rounded-full border border-[var(--border)] object-cover object-[50%_20%]"
-      />
-      <div>
-        <h1 class="m-0 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">
-          About
-        </h1>
-        <p class="mt-1 mb-0 text-sm text-[var(--text-muted)]">
-          {RESUME_DATA.headline} · {RESUME_DATA.locationCityRegion}
+  <article class="space-y-12">
+    <header>
+      <h1 class="page-title">About</h1>
+    </header>
+
+    <section class="about-intro">
+      <div class="flex flex-row items-center gap-5 sm:flex-col sm:items-center sm:text-center">
+        <Image
+          src={portrait}
+          alt={SITE_CONFIG.author}
+          widths={[192, 384]}
+          sizes="(min-width: 40rem) 176px, 96px"
+          loading="eager"
+          class="h-24 w-24 shrink-0 rounded-full border border-[var(--border)] object-cover object-[50%_20%] sm:h-44 sm:w-44"
+        />
+        <div class="flex flex-wrap gap-x-3 gap-y-1 font-sans text-sm text-[var(--text-muted)] sm:justify-center">
+          <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">GitHub</a>
+          <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">X</a>
+          <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">LinkedIn</a>
+          <a href="/resume" class="hl-link text-[var(--text-muted)] no-underline hover:text-[var(--text)]">Resume</a>
+        </div>
+      </div>
+
+      <div class="space-y-4 font-serif text-[1.08rem] leading-[1.68] text-[var(--text)]">
+        <p class="m-0">
+          I'm <strong>{SITE_CONFIG.author}</strong>, an Engineer-III in Platform Architecture at
+          Samsung Electronics in {RESUME_DATA.locationCityRegion}, with 12+ years of experience
+          designing scalable backend services, microservices, and high-concurrency e-commerce
+          systems.
+        </p>
+        <p class="m-0">
+          At Samsung, I oversee roughly 10 production microservices with reporting technical leads,
+          focusing on API latency, operating cost reduction, and reliable global launches. In June
+          2026, I co-authored an{' '}
+          <a href="/writing/aws-lambda-response-streaming" class="hl-link">
+            AWS Architecture Blog case study
+          </a>{' '}
+          on replacing legacy hourly pricing caches on Samsung.com with a stateless Bulk Arbitration
+          Engine powered by Amazon CloudFront and AWS Lambda Response Streaming.
+        </p>
+        <p class="m-0">
+          Before Samsung, I spent six years at Photon Interactive building enterprise security
+          onboarding workflows for State Street, IoT automation pipelines for Milla Networks,
+          omnichannel API platforms for L'Oréal, and Node.js commerce services for American Eagle
+          Outfitters.
         </p>
       </div>
-    </div>
-    <p>
-      I am <strong>{SITE_CONFIG.author}</strong>, an <strong>Engineer-III in Platform Architecture</strong> at
-      Samsung Electronics with 12+ years of experience building scalable backend services, distributed
-      microservices, and high-concurrency e-commerce platforms.
-    </p>
-    <p>
-      At Samsung, I oversee roughly 10 production microservices with a group of technical leads,
-      focusing on API performance, operating cost reduction, and reliable launches under peak global
-      traffic. In June 2026, I co-authored an{' '}
-      <a href="/writing/aws-lambda-response-streaming">AWS Architecture Blog case study</a> detailing
-      how we replaced legacy hourly pricing caches on Samsung.com with a stateless Bulk Arbitration
-      Engine powered by Amazon CloudFront and AWS Lambda Response Streaming.
-    </p>
-    <p>
-      Earlier in my career at Photon Interactive, I built enterprise security onboarding workflows
-      for State Street, IoT automation services for Milla Networks, omnichannel APIs and API
-      management platforms for L'Oréal, and Node.js commerce services for American Eagle Outfitters.
-    </p>
+    </section>
 
-    <h2>Focus Areas</h2>
-    <ul>
-      <li>High-concurrency microservice architecture, Node.js/GraphQL backends, and heap/latency tuning.</li>
-      <li>Serverless and edge patterns on AWS (Lambda Response Streaming, CloudFront, S3) and Kubernetes.</li>
-      <li>Distributed data systems (PostgreSQL, CockroachDB, Redis, KeyDB, Elasticsearch, RabbitMQ) and platform observability.</li>
-    </ul>
+    <section id="experience">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <a href="/resume" class="section-head-link">
+          Full resume →
+        </a>
+      </div>
+      <ExperienceTimeline />
+    </section>
 
-    <h2>Contact</h2>
-    <p>Reach out for engineering leadership/architecture roles, technical discussions, or collaborations:</p>
-    <ul>
-      <li>
-        Email: <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a>
-      </li>
-      <li>
-        GitHub:{' '}
-        <a href={SITE_CONFIG.social.github} rel="noopener noreferrer">
-          github.com/sathishsoundharajan
+    <section id="bio">
+      <div class="section-head">
+        <h2>Bio &amp; Contact</h2>
+        <a href="/start-here" class="section-head-link">
+          Start Here →
         </a>
-      </li>
-      <li>
-        X:{' '}
-        <a href={SITE_CONFIG.social.x} rel="noopener noreferrer">
-          @sathish_builds
-        </a>
-      </li>
-      <li>
-        LinkedIn:{' '}
-        <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer">
-          linkedin.com/in/sathishkumarsoundharajan
-        </a>
-      </li>
-    </ul>
-
-    <p>
-      For my complete work history, skills, certifications, and awards, see my{' '}
-      <a href="/resume">Resume</a> ({RESUME_DATA.locationCityRegion}).
-    </p>
+      </div>
+      <div class="space-y-4 font-serif text-[1.05rem] leading-[1.68] text-[var(--text)]">
+        <p class="m-0">
+          Sathish Kumar Soundharajan is a platform architecture and distributed systems engineer
+          with over a decade of experience scaling Node.js microservices, GraphQL backends, and
+          serverless AWS architectures for global direct-to-consumer e-commerce platforms. He holds
+          a B.E. in Electronics and Communication Engineering from Anna University and is an OpenJS
+          Node.js Services Developer (JSNSD).
+        </p>
+        <p class="m-0">
+          Reach out via email at{' '}
+          <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.98rem]">
+            {SITE_CONFIG.email}
+          </a>
+          , or connect on{' '}
+          <a href={SITE_CONFIG.social.linkedin} rel="noopener noreferrer" class="hl-link">
+            LinkedIn
+          </a>
+          ,{' '}
+          <a href={SITE_CONFIG.social.github} rel="noopener noreferrer" class="hl-link">
+            GitHub
+          </a>
+          , and{' '}
+          <a href={SITE_CONFIG.social.x} rel="noopener noreferrer" class="hl-link">
+            X (@sathish_builds)
+          </a>
+          .
+        </p>
+      </div>
+    </section>
   </article>
 </BaseLayout>

@@ -1,0 +1,137 @@
+---
+import { SITE_CONFIG } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Start Here"
+  description={`A curated guide to ${SITE_CONFIG.author}'s cloud architecture writing, career experience, and ways to connect.`}
+  pagefindBody={true}
+>
+  <article class="space-y-10">
+    <header class="space-y-4">
+      <h1 class="page-title">Start Here</h1>
+      <p class="m-0 font-serif text-[1.12rem] leading-relaxed text-[var(--text)]">
+        Welcome! If you are new here, this page maps out my published work, engineering background,
+        and where to go next. You can also browse <a href="/writing" class="hl-link">all writing</a>,
+        read my <a href="/about" class="hl-link">bio &amp; timeline</a>, scan my{' '}
+        <a href="/resume" class="hl-link">printable resume</a>, or{' '}
+        <button
+          type="button"
+          data-open-search
+          class="hl-link cursor-pointer border-0 bg-transparent p-0 font-serif text-[1.12rem] text-[var(--text)]"
+        >
+          search the site (⌘K)
+        </button>.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="pathway-head">Cloud &amp; Real-Time Architecture</h2>
+      <p class="m-0 font-serif text-[1rem] text-[var(--text-muted)] italic">
+        Replacing stateful caches with low-latency serverless and edge systems under peak traffic.
+      </p>
+      <ul class="mt-3 mb-0 list-disc space-y-2.5 pl-5 font-serif text-[1.03rem] leading-relaxed">
+        <li>
+          <a href="/writing/aws-lambda-response-streaming" class="hl-link font-sans font-semibold">
+            How Samsung achieved real-time pricing with AWS Lambda Response Streaming
+          </a>
+          : Eliminating 1-hour cache lag and checkout cart shock on Samsung.com with a stateless
+          Bulk Arbitration Engine backed by CloudFront and Lambda Response Streaming (AWS
+          Architecture Blog, June 2026).
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="pathway-head">Experience &amp; Engineering Leadership</h2>
+      <p class="m-0 font-serif text-[1rem] text-[var(--text-muted)] italic">
+        12+ years building backend microservices, GraphQL APIs, and distributed e-commerce systems.
+      </p>
+      <ul class="mt-3 mb-0 list-disc space-y-2.5 pl-5 font-serif text-[1.03rem] leading-relaxed">
+        <li>
+          <a href="/about#experience" class="hl-link font-sans font-semibold">
+            Compact career timeline (2014 – now)
+          </a>
+          : Role-by-role snapshot across Samsung Electronics (overseeing 10+ microservices as
+          Engineer-III, Platform Architecture) and Photon Interactive (State Street, L'Oréal, Milla
+          Networks, American Eagle).
+        </li>
+        <li>
+          <a href="/resume" class="hl-link font-sans font-semibold">
+            Full structured &amp; printable Resume
+          </a>
+          : Detailed impact highlights—including 30% PreOrder API latency improvements, 20% faster
+          distributed cron fulfillment, and a B2B trade-in platform contributing +40% revenue.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="pathway-head">Credentials &amp; Recognition</h2>
+      <p class="m-0 font-serif text-[1rem] text-[var(--text-muted)] italic">
+        Certifications and awards across Node.js security, observability, and team leadership.
+      </p>
+      <ul class="mt-3 mb-0 list-disc space-y-2.5 pl-5 font-serif text-[1.03rem] leading-relaxed">
+        <li>
+          <a href="/resume#certifications" class="hl-link font-sans font-semibold">
+            OpenJS Node.js Services Developer (JSNSD)
+          </a>
+          : Issued by The Linux Foundation (Sep. 2020) for secure RESTful Node.js service
+          architecture.
+        </li>
+        <li>
+          <a href="/resume#awards" class="hl-link font-sans font-semibold">
+            Samsung Hackathon 1st Prize &amp; Best Employee of the Year
+          </a>
+          : Recognized for building platform tracing and metrics observability services and leading
+          high-impact delivery teams.
+        </li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="pathway-head">Follow &amp; Connect</h2>
+      <p class="m-0 font-serif text-[1rem] text-[var(--text-muted)] italic">
+        Subscribe to new technical notes or reach out directly.
+      </p>
+      <ul class="mt-3 mb-0 list-disc space-y-2.5 pl-5 font-serif text-[1.03rem] leading-relaxed">
+        <li>
+          <a href="/rss.xml" class="hl-link font-sans font-semibold">RSS Feed</a> &amp;{' '}
+          <a href="/llms.txt" class="hl-link font-sans font-semibold">llms.txt</a>: Follow new
+          writing in your feed reader or reference my site cleanly in AI tools.
+        </li>
+        <li>
+          <a
+            href={SITE_CONFIG.social.github}
+            rel="noopener noreferrer"
+            class="hl-link font-sans font-semibold"
+          >
+            GitHub
+          </a>
+          ,{' '}
+          <a
+            href={SITE_CONFIG.social.x}
+            rel="noopener noreferrer"
+            class="hl-link font-sans font-semibold"
+          >
+            X (@sathish_builds)
+          </a>
+          ,{' '}
+          <a
+            href={SITE_CONFIG.social.linkedin}
+            rel="noopener noreferrer"
+            class="hl-link font-sans font-semibold"
+          >
+            LinkedIn
+          </a>
+          , or email{' '}
+          <a href={`mailto:${SITE_CONFIG.email}`} class="hl-link font-mono text-[0.95rem]">
+            {SITE_CONFIG.email}
+          </a>
+          .
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

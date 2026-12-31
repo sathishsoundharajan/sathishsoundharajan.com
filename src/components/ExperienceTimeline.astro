@@ -1,0 +1,24 @@
+---
+import { RESUME_DATA } from '@/data/resume';
+
+interface Props {
+  limit?: number;
+}
+
+const { limit } = Astro.props;
+const items = limit ? RESUME_DATA.experience.slice(0, limit) : RESUME_DATA.experience;
+---
+
+<ol class="timeline">
+  {
+    items.map((item) => (
+      <li class="timeline-row">
+        <span class="timeline-years">{item.shortYears}</span>
+        <span class="timeline-what">
+          <strong class="font-bold">{item.role}</strong> @ {item.company}{' '}
+          <span class="timeline-focus">({item.focus})</span>
+        </span>
+      </li>
+    ))
+  }
+</ol>
