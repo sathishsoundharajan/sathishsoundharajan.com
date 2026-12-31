@@ -28,7 +28,7 @@ export interface SiteConfig {
 
 export const SITE_CONFIG: SiteConfig = {
   author: 'Sathish Kumar Soundharajan',
-  brandName: 'sathish kumar',
+  brandName: 'Sathish Kumar',
   title: 'Sathish Kumar Soundharajan',
   description:
     'Staff Software Engineer in Mountain View, CA with 12+ years building AI/ML commerce systems, distributed microservices, and high-scale AWS/GCP architectures.',
